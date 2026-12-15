@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Admin Inventory</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="box">
+    <h1>D2C Admin Inventory</h1>
+    <p>Nike Inventory & Agent JSON Panel</p>
+
+    <div class="buttons">
+      <button onclick="showInventory()">View Inventory</button>
+      <button onclick="showJson()">Agent JSON</button>
+    </div>
+
+    <pre id="output">Click a button above.</pre>
+  </div>
+
+  <script>
+    const items = [
+      { sku: "NK-101", name: "Nike Pegasus 41", stock: 50, price: 140 },
+      { sku: "NK-102", name: "Nike Air Force 1", stock: 20, price: 115 }
+    ];
+
+    function showInventory() {
+      document.getElementById("output").textContent = items
+        .map(i => `${i.sku} | ${i.name} | Stock: ${i.stock} | $${i.price}`)
+        .join("\n");
+    }
+
+    function showJson() {
+      document.getElementById("output").textContent = JSON.stringify({ brand: "Nike", items }, null, 2);
+    }
+  </script>
+</body>
+</html>
